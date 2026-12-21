@@ -37,4 +37,60 @@ a {
 .about {
   width: 300px;
   text-align: justify;
+  hyphens: auto;
+  word-spacing: -4px;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.about-page {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.about-page #header,
+.about-page #footer {
+  flex-shrink: 0;
+}
+
+.about-page main {
+  min-height: 0;
+  padding: 15px;
+}
+
+.about-page .profile-img {
+  flex-shrink: 0;
+  max-height: 35dvh;
+  object-fit: contain;
+}
+
+.about-scroll {
+  max-height: 35vh;
+  max-width: 350px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 15px;
+}
+
+/* Scrollbar width */
+.about-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Scrollbar track */
+.about-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Lexon gradient scrollbar */
+.about-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #011146,
+    #011976,
+    #005ee9,
+    #029fef,
+    #03edfe
+  );
+  border-radius: 10px;
 }
