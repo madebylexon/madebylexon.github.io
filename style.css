@@ -1,0 +1,40 @@
+html,
+body {
+  background-color: #fff;
+  font-family: "Courier New", Courier, monospace;
+  color: #000;
+}
+ul,
+li,
+a {
+  text-decoration: none;
+}
+.work-list a {
+  color: #fff;
+}
+.work-list {
+  background: linear-gradient(
+    90deg,
+    #011146,
+    #011976,
+    #005ee9,
+    #029fef,
+    #03edfe
+  );
+  padding: 20px;
+  border-radius: 10px;
+  color: #fff;
+}
+.profile-img {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.footer {
+  text-align: center;
+}
+.about {
+  width: 300px;
+  text-align: justify;
+}
