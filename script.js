@@ -1,3 +1,16 @@
-const grid=document.querySelector('#projects');
-function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
-for(const p of window.LEXON_PROJECTS||[]){const card=el('article','project-card');const visual=el('div','project-image');if(p.image){const img=el('img');img.src=p.image;img.alt=p.alt||`${p.title} website preview`;img.loading='lazy';visual.append(img);}else{const mock=el('div','placeholder');mock.append(el('i'),el('b','',p.title),el('em','',p.demo?'SAMPLE PROJECT':'PROJECT PREVIEW'));visual.append(mock);}const meta=el('div','project-meta');meta.append(el('h3','',p.title),el('span','tag',p.category));if(p.url){const link=el('a');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',`Visit ${p.title}`);link.append(visual,meta);card.append(link);}else card.append(visual,meta);card.append(el('p','',p.description));grid.append(card);}if(!grid.children.length)grid.append(el('p','','New work coming soon.'));
+async function loadComponent(id, file) {
+    const response = await fetch(file);
+    document.getElementById(id).innerHTML = await response.text();
+}
+
+async function init() {
+    await Promise.all([
+        loadComponent("header", "/components/header.html"),
+        loadComponent("footer", "/components/footer.html")
+    ]);
+
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+}
+
+init();
